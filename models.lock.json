@@ -1330,6 +1330,17 @@
       "versionId": 1274546,
       "size": 2502140008,
       "sha256": "0d8bacf24534dc6f2716f5d0ffa6085571928776f8687565ef290a17d9f3615c"
+    },
+    {
+      "path": "loras/concept/Walking_Sprite_Chibi.safetensors",
+      "model": "Walking Sprite",
+      "version": "Chibi",
+      "type": "LORA",
+      "base": "Illustrious",
+      "modelId": 1437914,
+      "versionId": 1625422,
+      "size": 228470540,
+      "sha256": "204331452fdf8396b8d70b84d1ef60f36026f9e9a850c69defce0372458b3721"
     }
   ],
   "local": []

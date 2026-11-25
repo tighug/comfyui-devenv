@@ -1,5 +1,6 @@
 # I_Sprite_Walk で描いた歩き絵（3 列 x 4 行）を、ツクール MV/MZ の歩き絵（1 コマ 48px、144x192、背景は透明）に縮める。
-# 先に人の画素だけから色を選んで絵全体をその色に置き換え（ぼかしの中間色を消す）、区画ごとに一番多い色を取って縮める。
+# 描いた絵がドット絵の画風（1 ドットが塊になっている）であることが前提。色を減らして、区画ごとに一番多い色を取るだけにしている。
+# なめらかなアニメ絵を縮めると、目が潰れて輪郭が崩れる。輪郭や目を後から直す処理は継ぎはぎになったのでやめた。
 # 足もとはコマの下にそろえる。人の背は既定で 44px（ツクールの素材の人と同じくらい）。
 # 使い方（コンテナの中）: python3 scripts/sprite_to_rm.py <入力> <出力> [色数=24] [人の背の目安 px=44]
 import sys
@@ -14,7 +15,7 @@ H, W = src.shape[:2]
 CW, CH = W / 3, H / 4
 k = CH / TH                                # 1 ドットに当たる元の画素の幅（マスの高さを人の背に当てる）
 
-# 人の画素だけから ncol 色を k-means で選ぶ
+# 人の画素だけから ncol 色を k-means で選び、絵全体をその色に置き換える（ぼかしの中間色を消す）
 FG = (src.min(2) < 0.88) | ((src.max(2) - src.min(2)) > 0.2)
 rng = np.random.default_rng(0)
 smp = src[FG][rng.choice(int(FG.sum()), min(60000, int(FG.sum())), replace=False)]
@@ -44,10 +45,22 @@ for r in range(4):
         ci[ya:yb, xa:xb] = isub[ya - oy:yb - oy, xa - ox:xb - ox]
         fg = (cel.min(2) < 0.88) | ((cel.max(2) - cel.min(2)) > 0.2)
         fg = nd.binary_opening(fg, iterations=1)
+        # 上の行の人の足先が、このマスの上端にはみ出して入ることがある。上端から 15% の中で、
+        # 人の幅が一番細い行（何もない行があればそこ）を境目にして、それより上で上端に接しているものを捨てる
+        if ya < S:
+            span = int(CH * 0.15)
+            cnt = fg[ya:ya + span].sum(1)
+            if cnt[:3].any():
+                cut = ya + int(np.argmin(cnt))
+                fg[:cut + 1] = False
         lab, n = nd.label(fg)
         if n:
             sizes = nd.sum(fg, lab, range(1, n + 1))
-            fg = nd.binary_fill_holes(np.isin(lab, np.where(sizes > sizes.max() * 0.05)[0] + 1))
+            keep = [i + 1 for i in range(n) if sizes[i] > sizes.max() * 0.05]
+            # 一番大きい塊（本人）以外で、マスの上端に接しているものは、上の行の人の足先がはみ出したもの
+            big = int(np.argmax(sizes)) + 1
+            keep = [i for i in keep if i == big or not (lab[ya:ya + 3] == i).any()]
+            fg = nd.binary_fill_holes(np.isin(lab, keep))
         for y in range(48):
             for x in range(48):
                 ys, ye = int(y * k), int((y + 1) * k); xs, xe = int(x * k), int((x + 1) * k)
@@ -58,4 +71,17 @@ for r in range(4):
                     if ids.size:
                         out[r * 48 + y, c * 48 + x, :3] = PAL[np.bincount(ids).argmax()]
                         out[r * 48 + y, c * 48 + x, 3] = 255
+
+# 縁に残った白っぽいドット（背景の白が混ざった色）を消す。
+# 背景と接していて、まわり 8 マスに同じような明るい色が 1 つ以下のものだけ（ブラウスのような白いまとまりは残す）
+light = (out[..., :3].min(2) > 150) & (out[..., :3].astype(int).max(2) - out[..., :3].min(2) < 50)
+for _ in range(3):
+    op = out[..., 3] > 0
+    edge = op & nd.binary_dilation(~op)
+    lo = (light & op).astype(int)
+    nb = nd.convolve(lo, np.ones((3, 3), int), mode='constant') - lo
+    kill = edge & light & (nb <= 1)
+    if not kill.any():
+        break
+    out[kill] = 0
 Image.fromarray(out).save(sys.argv[2])

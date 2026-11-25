@@ -1341,6 +1341,17 @@
       "versionId": 1625422,
       "size": 228470540,
       "sha256": "204331452fdf8396b8d70b84d1ef60f36026f9e9a850c69defce0372458b3721"
+    },
+    {
+      "path": "loras/style/ElinSpriteNoobLocon_byKonan.safetensors",
+      "model": "Pixel Art Sprite - Elin - Style IllustriousXL - Noob LORA",
+      "version": "v1.0",
+      "type": "LORA",
+      "base": "Illustrious",
+      "modelId": 1084875,
+      "versionId": 1218194,
+      "size": 117044040,
+      "sha256": "1b9a81944c6f3df1eadbcdf1f388f3523039ac19f1344ae54e4506150d464e9a"
     }
   ],
   "local": []

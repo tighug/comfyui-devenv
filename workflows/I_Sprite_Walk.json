@@ -1,8 +1,8 @@
 {
   "id": "f848608a-1e10-4912-ad2e-92083faee14c",
   "revision": 0,
-  "last_node_id": 10,
-  "last_link_id": 12,
+  "last_node_id": 11,
+  "last_link_id": 16,
   "nodes": [
     {
       "id": 1,
@@ -75,7 +75,7 @@
         130
       ],
       "flags": {},
-      "order": 3,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
@@ -124,7 +124,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            6
+            13
           ]
         },
         {
@@ -132,7 +132,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            3
+            14
           ]
         }
       ],
@@ -151,21 +151,21 @@
       "type": "CLIPSetLastLayer",
       "pos": [
         0,
-        320
+        460
       ],
       "size": [
         270,
         58
       ],
       "flags": {},
-      "order": 4,
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "clip",
           "name": "clip",
           "type": "CLIP",
-          "link": 3
+          "link": 15
         },
         {
           "localized_name": "stop_at_clip_layer",
@@ -207,7 +207,7 @@
         200
       ],
       "flags": {},
-      "order": 5,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
@@ -241,7 +241,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "chibi, multiple views, 1girl, solo, blonde hair, yellow hair, medium hair, teal inner hair color, small dark blue witch hat, dark blue capelet, white blouse, brown corset, dark blue skirt, black pantyhose, brown boots, simple background, white background"
+        "pixel art, chibi, multiple views, 1girl, solo, blonde hair, yellow hair, medium hair, (small dark blue witch hat:1.2), (narrow brim:1.2), dark blue capelet, white blouse, brown corset, dark blue skirt, black pantyhose, brown boots, simple background, white background"
       ]
     },
     {
@@ -256,7 +256,7 @@
         110
       ],
       "flags": {},
-      "order": 6,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
@@ -368,14 +368,14 @@
         262
       ],
       "flags": {},
-      "order": 7,
+      "order": 8,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 6
+          "link": 16
         },
         {
           "localized_name": "positive",
@@ -485,7 +485,7 @@
         46
       ],
       "flags": {},
-      "order": 8,
+      "order": 9,
       "mode": 0,
       "inputs": [
         {
@@ -513,7 +513,8 @@
       ],
       "properties": {
         "Node name for S&R": "VAEDecode"
-      }
+      },
+      "widgets_values": []
     },
     {
       "id": 9,
@@ -527,7 +528,7 @@
         620
       ],
       "flags": {},
-      "order": 9,
+      "order": 10,
       "mode": 0,
       "inputs": [
         {
@@ -558,11 +559,11 @@
       "type": "Note",
       "pos": [
         0,
-        450
+        600
       ],
       "size": [
-        800,
-        330
+        820,
+        380
       ],
       "flags": {},
       "order": 2,
@@ -572,10 +573,93 @@
       "title": "メモ",
       "properties": {},
       "widgets_values": [
-        "ツクール MV/MZ の歩き絵（3 コマ × 下・左・右・上）の下絵を描く。出力は sprite/walk_*.png。\n48px の歩き絵（144x192）にするのは scripts/sprite_to_rm.py。\n\nLoRA: Walking Sprite の Chibi Illustrious 版 https://civitai.com/models/1437914?modelVersionId=1625422\n  プロンプトは「chibi, multiple views, <キャラの説明>, simple background, white background」の形（作者の説明）。\n  強さ 1.0 と 832x1216 は、作者の見本画像のワークフローから。学習元は Illustrious-XL v0.1。\n  1024x1344（wai の見本のサイズ）で描くと横が 4 列になり、ツクールの並びにならない。\ncheckpoint: WAI Illustrious v16。euler_ancestral、normal、CFG 6、25 ステップ、CLIP skip 2 は checkpoint-settings.json の値。\n  ネガティブを長くするとぼやける（作者の説明）ので短くしている。\n  WAI と Walking Sprite は、どちらも生成した画像の商用利用が認められている（Civitai のライセンス欄）。"
+        "ツクール MV/MZ の歩き絵（3 コマ × 下・左・右・上）の下絵を描く。出力は sprite/walk_*.png。\n48px の歩き絵（144x192）にするのは scripts/sprite_to_rm.py（色を減らして縮めるだけ）。\n\nLoRA 1: Walking Sprite の Chibi Illustrious 版（並びを決める） https://civitai.com/models/1437914?modelVersionId=1625422\n  プロンプトは「chibi, multiple views, <キャラの説明>, simple background, white background」の形（作者の説明）。\n  強さ 1.0 と 832x1216 は、作者の見本画像のワークフローから。学習元は Illustrious-XL v0.1。\n  1024x1344（wai の見本のサイズ）で描くと横が 4 列になり、ツクールの並びにならない。\nLoRA 2: Pixel Art Sprite - Elin（ドット絵の画風） https://civitai.com/models/1084875?modelVersionId=1218194\n  強さ 0.8〜1、基本のプロンプト「pixel art, chibi, white background, simple background」（作者の説明）。\n  なめらかなアニメ絵を 48px に縮めると目が潰れて輪郭が崩れるので、描く段階からドット絵にしている。\n  Illustrious Pixel Art XL（creativehotia）も試したが、黒い線が残った。\ncheckpoint: WAI Illustrious v16。euler_ancestral、normal、CFG 6、25 ステップ、CLIP skip 2 は checkpoint-settings.json の値。\n  ネガティブを長くするとぼやける（作者の説明）ので短くしている。\nWAI、Walking Sprite、Elin は、どれも生成した画像の商用利用が認められている（Civitai のライセンス欄）。\n  参考にしたワークフロー（https://civitai.com/models/1790750）の MiaoMiao Pixel と rpgchara は、生成画像の商用利用が認められていない。"
       ],
       "color": "#432",
       "bgcolor": "#653"
+    },
+    {
+      "id": 11,
+      "type": "LoraLoader",
+      "pos": [
+        0,
+        300
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_clip",
+          "name": "strength_clip",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_clip"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ]
+        },
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "Pixel Art (Elin)",
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "style/ElinSpriteNoobLocon_byKonan.safetensors",
+        0.9,
+        0.9
+      ]
     }
   ],
   "links": [
@@ -596,14 +680,6 @@
       "CLIP"
     ],
     [
-      3,
-      2,
-      1,
-      3,
-      0,
-      "CLIP"
-    ],
-    [
       4,
       3,
       0,
@@ -618,14 +694,6 @@
       5,
       0,
       "CLIP"
-    ],
-    [
-      6,
-      2,
-      0,
-      7,
-      0,
-      "MODEL"
     ],
     [
       7,
@@ -674,6 +742,38 @@
       9,
       0,
       "IMAGE"
+    ],
+    [
+      13,
+      2,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      2,
+      1,
+      11,
+      1,
+      "CLIP"
+    ],
+    [
+      15,
+      11,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      16,
+      11,
+      0,
+      7,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [],

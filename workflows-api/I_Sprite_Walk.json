@@ -31,7 +31,7 @@
     "inputs": {
       "stop_at_clip_layer": -2,
       "clip": [
-        "2",
+        "11",
         1
       ]
     },
@@ -42,7 +42,7 @@
   },
   "4": {
     "inputs": {
-      "text": "chibi, multiple views, 1girl, solo, blonde hair, yellow hair, medium hair, teal inner hair color, small dark blue witch hat, dark blue capelet, white blouse, brown corset, dark blue skirt, black pantyhose, brown boots, simple background, white background",
+      "text": "pixel art, chibi, multiple views, 1girl, solo, blonde hair, yellow hair, medium hair, (small dark blue witch hat:1.2), (narrow brim:1.2), dark blue capelet, white blouse, brown corset, dark blue skirt, black pantyhose, brown boots, simple background, white background",
       "clip": [
         "3",
         0
@@ -86,7 +86,7 @@
       "scheduler": "normal",
       "denoise": 1,
       "model": [
-        "2",
+        "11",
         0
       ],
       "positive": [
@@ -134,6 +134,25 @@
     "class_type": "SaveImage",
     "_meta": {
       "title": "Save"
+    }
+  },
+  "11": {
+    "inputs": {
+      "lora_name": "style/ElinSpriteNoobLocon_byKonan.safetensors",
+      "strength_model": 0.9,
+      "strength_clip": 0.9,
+      "model": [
+        "2",
+        0
+      ],
+      "clip": [
+        "2",
+        1
+      ]
+    },
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Pixel Art (Elin)"
     }
   }
 }

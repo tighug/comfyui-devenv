@@ -168,7 +168,7 @@
         "64:123",
         2
       ],
-      "ckpt_name": "plantMilkModelSuite_walnut.safetensors",
+      "ckpt_name": "Illustrious/plantMilkModelSuite_walnut.safetensors",
       "sampler": [
         "64:123",
         3
@@ -185,7 +185,7 @@
   },
   "64:122": {
     "inputs": {
-      "ckpt_name": "plantMilkModelSuite_walnut.safetensors"
+      "ckpt_name": "Illustrious/plantMilkModelSuite_walnut.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {

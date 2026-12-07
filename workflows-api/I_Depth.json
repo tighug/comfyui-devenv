@@ -50,7 +50,7 @@
   },
   "6": {
     "inputs": {
-      "ckpt_name": "waiIllustriousSDXL_v160.safetensors"
+      "ckpt_name": "Illustrious/waiIllustriousSDXL_v160.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {

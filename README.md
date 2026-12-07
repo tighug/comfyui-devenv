@@ -59,6 +59,14 @@ make models-fetch   # models.lock.json にあって models/ に無いものを C
 
 `models-fetch` が失敗するのは、版が先行公開（Buzz 払い）になったときか、Civitai から消されたとき。表示されたページを開いて確かめる。
 
+### checkpoint の推奨設定
+
+checkpoint ごとのサンプラー、スケジューラ、CFG、ステップ、サイズ、CLIP skip、Rescale CFG は `checkpoint-settings.json` に書く。キーは ComfyUI の `ckpt_name`（`Illustrious/waiIllustriousSDXL_v160.safetensors` のように、`checkpoints/` からのパス）。
+
+値は Civitai の、使っている版のページから取る。`source` にそのページ、`note` に元の書き方と、書かれていなかったので決めたもの（既定の値、見本画像のサイズから推測したサイズなど）を書く。説明に何も書かれていないものは euler_ancestral、normal、CFG 5、25 ステップ、832x1216、CLIP skip 2 にしている。
+
+checkpoint を入れたり、フォルダを動かしたりしたら、ここも直す。
+
 ## ワークフロー
 
 画像（`I_`）と動画（`V_`、I2V）のワークフロー。

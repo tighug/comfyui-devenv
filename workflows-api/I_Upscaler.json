@@ -49,7 +49,7 @@
   },
   "5": {
     "inputs": {
-      "ckpt_name": "plantMilkModelSuite_walnut.safetensors"
+      "ckpt_name": "Illustrious/plantMilkModelSuite_walnut.safetensors"
     },
     "class_type": "CheckpointLoaderSimple",
     "_meta": {

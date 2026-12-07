@@ -14,6 +14,8 @@ services:
     command: ["sh", "./scripts/container_start.sh"]
     ports:
       - "127.0.0.1:8188:8188"
+      # Eagle Feeder が画像を置くファイルサーバー。Eagle（Windows）は localhost:8000 から画像を取りに来る
+      - "127.0.0.1:8000:8000"
     environment:
       PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
     volumes:
@@ -51,7 +53,8 @@ services:
     container_name: gohttpserver
     profiles: [tools]
     ports:
-      - "8000:8000"
+      # 8000 は comfyui の Eagle Feeder が使うので、8001 で出す
+      - "8001:8000"
     volumes:
       - ./ComfyUI/output:/app/public
     stdin_open: true
